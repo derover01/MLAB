@@ -27,6 +27,7 @@ import { content24 } from "@/data/learnings/content24";
 import { content25 } from "@/data/learnings/content25";
 import { content26 } from "@/data/learnings/content26";
 import { content27 } from "@/data/learnings/content27";
+import { content28 } from "@/data/learnings/content28";
 
 const CONTENT_BY_ID: Record<string, Learning["content"]> = {
   "learning-01": content1,
@@ -56,6 +57,7 @@ const CONTENT_BY_ID: Record<string, Learning["content"]> = {
   "learning-25": content25,
   "learning-26": content26,
   "learning-27": content27,
+  "learning-28": content28,
 };
 
 export const LEARNINGS: Learning[] = LEARNINGS_META.map((meta) => ({

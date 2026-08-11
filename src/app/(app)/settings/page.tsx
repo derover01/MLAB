@@ -15,7 +15,7 @@ export default function SettingsPage() {
     <div className="max-w-2xl space-y-6">
       <div>
         <h1 className="text-2xl font-semibold text-foreground">Settings</h1>
-        <p className="text-sm text-foreground-muted mt-1">Demo-Modus — dein Fortschritt wird lokal in diesem Browser gespeichert.</p>
+        <p className="text-sm text-foreground-muted mt-1">Dein Fortschritt wird lokal in diesem Browser gespeichert.</p>
       </div>
 
       <Card>
@@ -23,11 +23,11 @@ export default function SettingsPage() {
       </Card>
 
       <Card>
-        <CardHeader title="Demo Mode" subtitle="Registrierung folgt in einer späteren Version." />
+        <CardHeader title="Fortschritt" subtitle="Geräteübergreifende Synchronisierung folgt in einer späteren Version." />
         <FeedbackCard
           tier="info"
           title="Fortschritt speichern"
-          body="Aktuell wird dein Fortschritt lokal auf diesem Gerät gespeichert. Eine Registrierung, um deinen Fortschritt geräteübergreifend zu sichern, folgt später."
+          body="Aktuell wird dein Lern- und Simulationsfortschritt lokal auf diesem Gerät gespeichert, unabhängig von deinem Account. Eine Synchronisierung über dein Konto folgt später."
         />
       </Card>
 

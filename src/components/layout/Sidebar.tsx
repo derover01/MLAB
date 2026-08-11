@@ -1,13 +1,20 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { FlaskConical } from "lucide-react";
+import { usePathname, useRouter } from "next/navigation";
+import { FlaskConical, LogOut } from "lucide-react";
 import { NAV_ITEMS } from "@/components/layout/nav-items";
 import { cn } from "@/lib/utils";
 
 export function Sidebar() {
   const pathname = usePathname();
+  const router = useRouter();
+
+  async function handleLogout() {
+    await fetch("/api/auth/logout", { method: "POST" });
+    router.push("/login");
+    router.refresh();
+  }
 
   return (
     <aside className="hidden md:flex md:w-60 md:flex-col md:fixed md:inset-y-0 border-r border-border bg-surface">
@@ -40,10 +47,14 @@ export function Sidebar() {
           );
         })}
       </nav>
-      <div className="p-3 border-t border-border">
-        <p className="px-3 text-[11px] text-foreground-muted">
-          Marketing Lab · Demo Mode
-        </p>
+      <div className="p-3 border-t border-border space-y-2">
+        <button
+          onClick={handleLogout}
+          className="flex w-full items-center gap-2 rounded-lg px-3 py-1.5 text-xs font-medium text-foreground-muted hover:bg-surface-muted hover:text-foreground transition-colors"
+        >
+          <LogOut size={14} />
+          Abmelden
+        </button>
       </div>
     </aside>
   );

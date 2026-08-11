@@ -26,7 +26,7 @@ export default function LearningsPage() {
         <div>
           <h1 className="text-2xl font-semibold text-foreground">Learnings</h1>
           <p className="text-sm text-foreground-muted mt-1">
-            27 Learnings von Marketing-Grundlagen bis zur kompletten Strategie.
+            {LEARNINGS.length} Learnings von Marketing-Grundlagen bis zu fortgeschrittenen Themen.
           </p>
         </div>
         <div className="flex items-center rounded-lg border border-border bg-surface-muted p-1">

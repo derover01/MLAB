@@ -13,6 +13,7 @@ import { MiniSimulationStep } from "@/components/learning/MiniSimulationStep";
 import { useAppStore } from "@/lib/store";
 import { XP_REWARDS } from "@/data/levels";
 import { ACHIEVEMENTS } from "@/data/achievements";
+import { LEARNINGS } from "@/data/learnings";
 import { ChevronLeft, ChevronRight, Lightbulb, ListChecks } from "lucide-react";
 
 type StepKey =
@@ -91,7 +92,7 @@ export function LearningViewer({ learning }: { learning: Learning }) {
       <div className="mb-6">
         <div className="flex items-center justify-between mb-2">
           <Badge tone="primary">
-            Learning {learning.order} / 27
+            Learning {learning.order} / {LEARNINGS.length}
           </Badge>
           <span className="text-xs text-foreground-muted">
             Schritt {stepIndex + 1} / {steps.length}

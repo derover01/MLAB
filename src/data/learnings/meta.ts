@@ -1,8 +1,8 @@
 import type { Learning } from "@/lib/types";
 
-// Base metadata for all 27 learnings. Learnings 1-5 get their full `content`
-// merged in from the content*.ts files (see index.ts) — the rest render as
-// "coming soon" in Phase 1 but still populate the learning path & skill tree.
+// Base metadata for all learnings. Each gets its full `content` merged in
+// from the content*.ts files (see index.ts). Learnings 1-27 are the core
+// curriculum; learnings from 28 on are "Advanced" topics added afterwards.
 export const LEARNINGS_META: Omit<Learning, "content">[] = [
   { id: "learning-01", order: 1, title: "Was ist Marketing?", subtitle: "Mehr als Werbung — die Grundlagen.", estimatedMinutes: 10, skillTags: ["strategy"], moduleGroup: "Marketing Fundamentals" },
   { id: "learning-02", order: 2, title: "Märkte verstehen", subtitle: "Nachfrage, Wettbewerb und Marktgröße einschätzen.", estimatedMinutes: 10, skillTags: ["strategy"], moduleGroup: "Marketing Fundamentals" },
@@ -31,4 +31,5 @@ export const LEARNINGS_META: Omit<Learning, "content">[] = [
   { id: "learning-25", order: 25, title: "Marketing Analytics & KPIs", subtitle: "CAC, ROAS, LTV und Co. richtig lesen.", estimatedMinutes: 14, skillTags: ["analytics"], moduleGroup: "Analytics" },
   { id: "learning-26", order: 26, title: "Marketingbudget & Channel Mix", subtitle: "Budget ist nicht gleich Budget.", estimatedMinutes: 14, skillTags: ["analytics", "performance"], moduleGroup: "Analytics" },
   { id: "learning-27", order: 27, title: "Die komplette Marketingstrategie", subtitle: "Alles zusammenführen.", estimatedMinutes: 15, skillTags: ["strategy", "analytics"], moduleGroup: "Strategy" },
+  { id: "learning-28", order: 28, title: "Attribution & Retention Marketing", subtitle: "Wem gehört der Erfolg — und was passiert nach dem Kauf?", estimatedMinutes: 14, skillTags: ["analytics", "cro"], moduleGroup: "Advanced" },
 ];

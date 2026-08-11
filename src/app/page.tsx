@@ -10,6 +10,7 @@ import {
   CheckCircle2,
   Sparkles,
 } from "lucide-react";
+import { LEARNINGS } from "@/data/learnings";
 
 const STEPS = [
   { icon: BookOpen, title: "Learn", body: "Verstehe Marketing-Konzepte in kurzen, interaktiven Learnings — von den Grundlagen bis zur Strategie." },
@@ -19,7 +20,7 @@ const STEPS = [
 ];
 
 const FEATURES = [
-  { icon: BookOpen, title: "27 interaktive Learnings", body: "Von 'Was ist Marketing?' bis zur kompletten Marketingstrategie — mit Quiz, Aufgabe und Mini-Simulation in jedem Learning." },
+  { icon: BookOpen, title: `${LEARNINGS.length} interaktive Learnings`, body: "Von 'Was ist Marketing?' bis zur kompletten Marketingstrategie — mit Quiz, Aufgabe und Mini-Simulation in jedem Learning." },
   { icon: FlaskConical, title: "Marketing Simulator", body: "Wähle Zielgruppe, Angebot, Copy und Budget für reale Business-Cases und beobachte, wie sich Traffic in Umsatz verwandelt." },
   { icon: Target, title: "Problemorientierte Challenges", body: "Diagnostiziere reale Marketingprobleme wie 'Traffic, aber keine Sales' und triff die richtige Entscheidung." },
   { icon: BarChart3, title: "Skill Tracking & Analytics", body: "Ein Skill-Radar über Strategy, Targeting, Branding, Copywriting, Content, Performance, Analytics und CRO." },
@@ -28,7 +29,7 @@ const FEATURES = [
 ];
 
 const FAQ = [
-  { q: "Muss ich mich registrieren?", a: "Nein. Du kannst Marketing Lab direkt im Demo-Modus ausprobieren — dein Fortschritt wird lokal in deinem Browser gespeichert." },
+  { q: "Muss ich mich anmelden?", a: "Ja. Marketing Lab ist aktuell nur mit einem Account nutzbar — melde dich mit deinen Zugangsdaten an." },
   { q: "Brauche ich Marketing-Vorwissen?", a: "Nein. Learning 1 setzt keinerlei Vorwissen voraus und baut systematisch darauf auf." },
   { q: "Sind die Simulationsdaten realistisch?", a: "Ja. Die Simulations-Engine basiert auf einem Funnel-Modell mit branchenspezifischen Parametern (CPC, CPM, Conversion Rates) statt Zufallszahlen." },
   { q: "Ist Marketing Lab für Unternehmer geeignet?", a: "Ja. Die Plattform ist bewusst so gestaltet, dass sie sowohl für absolute Einsteiger als auch für Marketing-Mitarbeiter und Unternehmer nützlich ist." },
@@ -46,12 +47,9 @@ export default function Home() {
             <span className="font-semibold tracking-tight">Marketing Lab</span>
           </div>
           <div className="flex items-center gap-3">
-            <Link href="/dashboard" className="text-sm text-foreground-muted hover:text-foreground hidden sm:block">
-              Demo ausprobieren
-            </Link>
-            <Link href="/onboarding">
+            <Link href="/login">
               <span className="inline-flex items-center gap-1.5 rounded-lg bg-primary text-primary-foreground px-4 py-2 text-sm font-medium hover:opacity-90 transition-opacity">
-                Kostenlos starten <ArrowRight size={14} />
+                Anmelden <ArrowRight size={14} />
               </span>
             </Link>
           </div>
@@ -71,14 +69,9 @@ export default function Home() {
           Entscheidungen in realistischen Business-Simulationen.
         </p>
         <div className="flex items-center justify-center gap-3 mt-8 flex-wrap">
-          <Link href="/onboarding">
+          <Link href="/login">
             <span className="inline-flex items-center gap-2 rounded-lg bg-primary text-primary-foreground px-5 py-3 text-sm font-medium hover:opacity-90 transition-opacity">
-              Kostenlos starten <ArrowRight size={15} />
-            </span>
-          </Link>
-          <Link href="/dashboard">
-            <span className="inline-flex items-center gap-2 rounded-lg border border-border px-5 py-3 text-sm font-medium text-foreground hover:bg-surface-muted transition-colors">
-              Demo ausprobieren
+              Anmelden <ArrowRight size={15} />
             </span>
           </Link>
         </div>
@@ -139,11 +132,11 @@ export default function Home() {
             Stop learning marketing. Start practicing it.
           </h2>
           <p className="text-sm text-foreground-muted mt-3">
-            Dein Marketing-Playground wartet — kostenlos, ohne Registrierung.
+            Dein Marketing-Playground wartet.
           </p>
-          <Link href="/onboarding">
+          <Link href="/login">
             <span className="inline-flex items-center gap-2 rounded-lg bg-primary text-primary-foreground px-6 py-3 text-sm font-medium hover:opacity-90 transition-opacity mt-6">
-              Jetzt kostenlos starten <ArrowRight size={15} />
+              Jetzt anmelden <ArrowRight size={15} />
             </span>
           </Link>
         </div>
@@ -152,7 +145,7 @@ export default function Home() {
       <footer className="border-t border-border py-8">
         <div className="max-w-6xl mx-auto px-6 text-xs text-foreground-muted flex items-center justify-between">
           <span>Marketing Lab</span>
-          <span>Demo Mode · Lokal gespeicherter Fortschritt</span>
+          <span>Private Beta</span>
         </div>
       </footer>
     </div>

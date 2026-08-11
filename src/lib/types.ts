@@ -383,6 +383,16 @@ export interface FeedbackItem {
   body: string;
 }
 
+// ---------- Accounts (Supabase-backed) ----------
+
+export interface Profile {
+  id: string;
+  username: string;
+  email: string;
+  role: "user" | "admin";
+  createdAt: string;
+}
+
 // ---------- Onboarding ----------
 
 export interface OnboardingAnswers {
