@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
 import { LEARNINGS, SKILL_TREE_GROUPS } from "@/data/learnings";
 import { useAppStore } from "@/lib/store";
@@ -7,21 +8,49 @@ import { isLearningUnlocked, learningProgressStats } from "@/lib/progression";
 import { Card } from "@/components/ui/Card";
 import { Badge } from "@/components/ui/Badge";
 import { ProgressBar } from "@/components/ui/ProgressBar";
-import { Lock, CheckCircle2, Clock, ArrowRight } from "lucide-react";
+import { SkillTreeView } from "@/components/learning/SkillTreeView";
+import { Lock, CheckCircle2, Clock, ArrowRight, List, GitBranch } from "lucide-react";
 import { cn } from "@/lib/utils";
+
+type ViewMode = "list" | "tree";
 
 export default function LearningsPage() {
   const progress = useAppStore((s) => s.learningProgress);
   const hasHydrated = useAppStore((s) => s.hasHydrated);
   const stats = learningProgressStats(LEARNINGS, progress);
+  const [view, setView] = useState<ViewMode>("list");
 
   return (
     <div className="space-y-8">
-      <div>
-        <h1 className="text-2xl font-semibold text-foreground">Learnings</h1>
-        <p className="text-sm text-foreground-muted mt-1">
-          27 Learnings von Marketing-Grundlagen bis zur kompletten Strategie.
-        </p>
+      <div className="flex items-start justify-between gap-4 flex-wrap">
+        <div>
+          <h1 className="text-2xl font-semibold text-foreground">Learnings</h1>
+          <p className="text-sm text-foreground-muted mt-1">
+            27 Learnings von Marketing-Grundlagen bis zur kompletten Strategie.
+          </p>
+        </div>
+        <div className="flex items-center rounded-lg border border-border bg-surface-muted p-1">
+          <button
+            type="button"
+            onClick={() => setView("list")}
+            className={cn(
+              "flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium transition-colors",
+              view === "list" ? "bg-surface shadow-sm text-foreground" : "text-foreground-muted",
+            )}
+          >
+            <List size={13} /> Liste
+          </button>
+          <button
+            type="button"
+            onClick={() => setView("tree")}
+            className={cn(
+              "flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium transition-colors",
+              view === "tree" ? "bg-surface shadow-sm text-foreground" : "text-foreground-muted",
+            )}
+          >
+            <GitBranch size={13} /> Skill Tree
+          </button>
+        </div>
       </div>
 
       <Card>
@@ -34,7 +63,10 @@ export default function LearningsPage() {
         <ProgressBar value={stats.completed} max={stats.total} />
       </Card>
 
-      {SKILL_TREE_GROUPS.map((group) => {
+      {view === "tree" ? (
+        <SkillTreeView groups={SKILL_TREE_GROUPS} allLearnings={LEARNINGS} progress={progress} />
+      ) : (
+        SKILL_TREE_GROUPS.map((group) => {
         const groupLearnings = LEARNINGS.filter((l) => l.moduleGroup === group).sort(
           (a, b) => a.order - b.order,
         );
@@ -96,7 +128,8 @@ export default function LearningsPage() {
             </div>
           </div>
         );
-      })}
+        })
+      )}
     </div>
   );
 }

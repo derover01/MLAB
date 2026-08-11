@@ -169,7 +169,11 @@ export type ChannelId =
   | "influencer"
   | "seo"
   | "localPartnerships"
-  | "content";
+  | "content"
+  | "instagram"
+  | "marketplace"
+  | "email"
+  | "linkedin";
 
 export interface ChannelParameters {
   id: ChannelId;
@@ -230,6 +234,7 @@ export interface SimulationCase {
   marketSize: number; // potential reach pool
   price: number; // price per unit/membership
   margin: number; // 0-1
+  leadToCustomerRate?: number; // base % of leads that become customers; defaults to 35 (fitness/local-service baseline)
   audiences: AudienceOption[];
   channels: ChannelParameters[];
   offers: OfferOption[];

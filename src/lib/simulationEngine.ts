@@ -132,7 +132,9 @@ export function simulatePhase(
     );
     const leads = clicks * (conversionRate / 100);
 
-    const salesConversionBase = 35; // lead -> customer, industry-agnostic starting point
+    // Lead -> customer base rate, case-specific: a car or property has a much longer,
+    // lower-probability sales cycle than a fitness membership or an impulse fashion purchase.
+    const salesConversionBase = simCase.leadToCustomerRate ?? 35;
     const salesConversionMultiplier =
       scoreMultiplier(scores.offer, 0.8, 1.25) *
       scoreMultiplier(channel.intentLevel, 0.85, 1.2);
